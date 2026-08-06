@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Flipbook memory Diary ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@0.4.3/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("batata.png") no-repeat center center fixed;
+     
+      background-size: cover;
+      font-family: 'Caveat', cursive;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px 10px;
+    }
+
+    
+    .flip-book-container {
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border-radius: 12px;
+    }
+
+    .page {
+      background-color: #fffdf9;
+      color: #2c3e50;
+      padding: 40px 35px;
+      border: 1px solid #e2d9cc;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+    }
+
+    /* Hard cover styling */
+    .page.--cover {
+      background: #ff758c;
+      color: white;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-image-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .cover-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.7) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    .cover-overlay h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      color: #ffffff;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+      margin-top: 10px;
+    }
+
+    .cover-overlay p {
+      font-size: 2.2rem;
+      color: #ffffff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+      font-weight: 600;
+    }
+
+
+    .diary-header {
+      border-bottom: 2px dashed #eccc68;
+      padding-bottom: 12px;
+      margin-bottom: 25px;
+      width: 100%;
+    }
+
+    .dear-diary {
+      font-family: 'Pacifico', cursive;
+      color: #ff758c;
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .header-date {
+      font-size: 1.8rem;
+      color: #747d8c;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Entry Items */
+    .diary-entry { 
+      display: flex; 
+      flex-direction: column;
+      align-items: center; 
+      margin-bottom: 30px; 
+      padding-bottom: 20px; 
+      border-bottom: 1px dashed #f1f2f6; 
+      width: 100%;
+    }
+    
+    .diary-entry:last-child { border-bottom: none; }
+
+    .image-frame {
+      background: #fff;
+      padding: 8px 8px 16px 8px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      border-radius: 4px;
+      transform: rotate(-1deg);
+      margin-bottom: 15px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .diary-entry img { 
+      width: 100%; 
+      max-height: 380px; 
+      object-fit: cover; 
+      border-radius: 2px;
+    }
+
+    .diary-entry p { 
+      width: 100%; 
+      font-size: 1.6rem; 
+      line-height: 1.4; 
+      color: #2f3542; 
+    }
+
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      background: #ff758c;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: #ee5253;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <div id="book" class="flip-book-container">
+    
+   
+    <div class="page --cover" data-density="hard">
+      <div class="cover-image-container">
+        <img src="marrybarry.JPG" alt="Book Cover Image">
+        <div class="cover-overlay">
+          <h1>My Memory Diary 📖❤️</h1>
+          <p>Click or drag corner to turn pages ➔</p>
+        </div>
+      </div>
+    </div>
+
+   
+
+  </div>
+
+  <!-- Bottom Navigation Buttons -->
+  <div class="controls">
+    <button class="ctrl-btn" id="btn-prev">← Prev Page</button>
+    <button class="ctrl-btn" id="btn-next">Next Page →</button>
+  </div>
+
+  <script>
+    const pagesData = {
+      "Sept 18–20": [
+        { img: "IMG_9284.JPG", text: "I remember this pic , seef took it bc he knew that I liked you and wanted to make fun of me . lowkey its funny , and u can tell i loved you by the way I look at you like you are a bachamel spaghetti ❤️" },
+        { img: "IMG_9218.jpg", text: "i wish we took this one alone , but tbh i was soo excited" },
+        { img: "fd0ed2c2-849e-4fb1-9b51-cd884fb423b5.JPG", text: "idk why u insisted to take pics as a group, like whatever 🙄" },
+        { img: "763b4a3a-965c-433b-ac83-c818dd508104.JPG", text: "I love this one , its so spontaneous the chemistry is leakinggggg" },
+        { img: "BE9805D2-1547-4614-8871-2DFF96714086.JPG", text: "I really love this dayyy , but again wish we were alone" }
+      ],
+      "Sept 27": [
+        { img: "IMG_9539.JPG", text: "it was a great day i was falling harder and harder each sec " },
+        { img: "IMG_9517.JPG", text: "I love the spontaneity of soad and misho" }
+      ],
+      "Oct 31": [
+        { img: "IMG_8794.jpg", text: "first picc ever FINALLYYYY I love that day its so special , first hug , first forehead kiss , first time u walk with me , its so magical" },
+        { img: "IMG_8793.jpg", text: "I hate this pic but I really like the vibe of that day" }
+      ],
+      "Nov 7": [
+        { img: "IMG_8795.jpg", text: "we met for like one hour beside the bus station , its so cutee , i love itt we weree deeplyy fallin in lovee" }
+      ],
+      "Dec 4": [
+        { img: "SAM_0734.JPG", text: "myyy favvv dayy , I became ur gff officallyyyyyy hehehheh ,I just hate that we didnt take any pic like HELLOOOOO????!! but it was an amazing day" }
+      ],
+      "Dec 6": [
+        { img: "IMG_8797.jpg", text: "loopX was cute actually we had so much fun , we were just 2 days old hahahaha who believes that now" },
+        { img: "IMG_8796.jpg", text: "I just remembered that you hate me and you spent all the day bullying me and make fun of my high" }
+      ],
+      "Dec 13": [
+        { img: "IMG_2712.JPG", text: "our first ever date look how uncomfortable who we look with each other we were so innocent and stupid and young okay? Let's pretend that it's not eight months ago we were just stupid and young......" },
+        { img: "IMG_2946.JPG", text: "look how cute we look I genuinely have a crush on us, and I remember that day it was so cute and you walk with me to my grandma's home that was so sweet of you" }
+      ],
+      "Jan 10": [
+        { img: "IMG_3048.JPG", text: "oh Misha's birthday, we didn't see each other for like 28 days? I don't remember, but I was so so excited to see you and I was so happy because we danced together for the first time,ugh I really like that you are my first everything" }
+      ],
+      "Jan 24": [
+        { img: "IMG_3354.JPG", text: "I actually really like this day if you're thinking about it, I would memories together is like the best thing ever, but thinking about it again , I really wanted to go to the volleyball game after with you" }
+      ],
+      "Jan 26": [
+        { img: "IMG_8798.jpg", text: "ha ha ha, I can't believe this is literally the difference between your foot and my foot" },
+        { img: "IMG_8799.jpg", text: "I love this day. It was my first time volunteer in nadi room and you came and you and your mother drove me home. That was so sweet of you guys. Oh no, I just remembered it wasn't this day. It was the 30th of January but we have no pictures." }
+      ],
+      "Feb 3–4": [
+        { img: "IMG_8801.jpg", text: "oh galmun, look how cute you look , I really love this conference" },
+        { img: "IMG_8800.jpg", text: "first mirror picture ever he he he he" },
+        { img: "IMG_3656.JPG", text: "to be honest, Jack should not be involved in this picture. It should just be you and me." },
+        { img: "IMG_3659.JPG", text: "can we ignore the fact that they took this picture for us?, I remember that seef sent this picture to soad because he wanted to check on me I mean on us and I wasn't answering." }
+      ],
+      "Feb 6": [
+        { img: "IMG_8792.jpg", text: "this day was so cute to spend a really good time together before you walk with me to seef's play" }
+      ],
+      "Feb 13": [
+        { img: "IMG_8819.jpg", text: "this day we plan to meet in nadi room and it was raining so hard, but we spend a little good time together than you walked with me to Loop" }
+      ],
+      "Feb 14 (Valentine)": [
+        { img: "IMG_3945.JPG", text: "valentine, my favourite, look how happy I look when you gift me the infinity necklace, I really wasn't expecting you to buy it for me" },
+        { img: "IMG_8803.jpg", text: "this picture shows how great couple we are" },
+        { img: "IMG_8802.jpg", text: "ha ha ha ha ha, first time eating chickers together can we agree that this meal was really tasty because we ate together?" }
+      ],
+      "Apr 1": [
+        { img: "IMG_8805.jpg", text: "OMG I can't. I really like this day you walked me to grandma's and we were holding hands and it was raining and you hugged me and your perfume was all over me. It was really good day." },
+        { img: "IMG_5303.JPG", text: "we didn't meet for like one month because of the war and I was so excited to see you cause I really missed you this date was really sweet for being honest and remember how I ran and how you at first when I met you after the practice, he he that's cute" },
+        { img: "IMG_5301.JPG", text: "I really believe that this mean we are part of each other" }
+      ],
+      "Apr 9": [
+        { img: "IMG_5594.JPG", text: "my beloved birthday, it was really really really really really good day, even though the next day wasn't so good for you because of mmmm let's not mention it, but I really like that day and the ring the earrings WOW!!!!!" },
+        { img: "IMG_5656.JPG", text: "you don't know how sad I was because you didn't hug me when we took the picture in front of the cake" },
+        { img: "IMG_8806.jpg", text: "look at us look how our eyes is so full of love we are literally the perfect couple" }
+      ],
+      "Apr 16": [
+        { img: "IMG_8807.jpg", text: "I feel this picture is traumatising, we really didn't expect that didn't we? It was funny how surprised we were but for being honest it was a really good day." },
+        { img: "IMG_5832.jpg", text: "can I see this picture? I remember our first transition it was so cute. I really liked it" }
+      ],
+      "Apr 17": [
+        { img: "IMG_5990.JPG", text: "HALA's birthday it was really cute. I really liked how we danced and you looked very handsome. I wanted to bite you." },
+        { img: "IMG_8804.jpg", text: "you really don't know how much I love this picture. It's literally part of me because I really love the way you look at me when I see it I remember this line of Olivia Rodrigo song(baby boy honeybee god I love the way you look at me) " }
+      ],
+      "Apr 28": [
+        { img: "IMG_6284.JPG", text: "we meant for like one hour after I finished loop because you had a practice but it was a really great day" }
+      ],
+      "May 1": [
+        { img: "IMG_6488.jpg", text: "your birthday was literally the best birthday of the year we danced a lot. I love that and I love this picture. Look at us both of us against the word." }
+      ],
+      "May 4": [
+        { img: "IMG_6590.JPG", text: "I don't remember, but I think this was the first time you volunteered with me we had a really great time and yeah, how did they forget? We celebrated our five months anniversary" },
+        { img: "IMG_6608.JPG", text: "very spontaneous, or may I say very NPC??" }
+      ],
+      "May 11": [
+        { img: "", text: "I actually remember this day as much as it was a good day it was a really really bad day for me after I knew that you enter her..... you know, but it doesn't matter but if I'm thinking about it again, I wasn't a really grief. I was really hurting and I'm still hurting about this thing. I don't know if you know that but when I think about it, I feel like I want to explode. I really can't stop thinking about it and it hurts me sometimes." },
+        { img: "IMG_6797.JPG", text: "this picture reminds me of Melhem barakat song(habibi enta wrohi enta)" }
+      ],
+      "May 18": [
+        { img: "IMG_8809.jpg", text: "I'm actually traumatised from this picture I think we both are..... the problem is it's a really good picture except..." }
+      ],
+      "May 22": [
+        { img: "IMG_8810.jpg", text: "this day was normal a really really really normal day, but it was cute" },
+        { img: "", text: "look how sweet we look, I'm blushing" }
+      ],
+      "May 25": [
+        { img: "IMG_7063.JPG", text: "this picture is so cute from being honest, kisses for you XOXOXOXOXOXO" }
+      ],
+      "June 3": [
+        { img: "IMG_7281.JPG", text: "we actually met that day it was the meeting for the nadi room camp, we met after that you had a practice but we didn't take any pictures but at least we were talking that day so this is a picture" }
+      ],
+      "June 5": [
+        { img: "IMG_7316.JPG", text: "they were so sweet actually I really love how after everything we still go on the same date to celebrate , I was really excited because that was our half year together" },
+        { img: "IMG_7319.JPG", text: "it's kind of the same picture as the first one, but nm" }
+      ],
+      "June 23": [
+        { img: "IMG_7684.JPG", text: "we went on the same date for the thousand times, but I remember this one. It was very sweet." },
+        { img: "IMG_7685.JPG", text: "and how could I forget you worked with me to my grandma's and it was very sweet as well. I love you....😘" }
+      ],
+      "June 25": [
+        { img: "IMG_7749.jpg", text: "you really don't know how proud I was seeing you on the stage doing what you really like. I was so proud. I was so happy. I just wanted to hug you to kiss you. I really love you." },
+        { img: "IMG_7751.JPG", text: "I love this picture. It wasn't weird at all...... I really can't forget how I didn't recognise your father and I sat beside him that's really funny" }
+      ],
+      "July 2": [
+        { img: "IMG_7903.JPG", text: "HANNA's concert, can you agree that we both hate this day? Like this day was awful literally awful we fought and I hate fighting with you but we fought" },
+        { img: "IMG_7904.JPG", text: "kinda each time I think about this day I just remember that stupid girl with that Russian song OMG how stupid" }
+      ],
+      "July 3": [
+        { img: "IMG_8811.jpg", text: "liah's birthday it was really cute to be honest" },
+        { img: "IMG_8812.jpg", text: "I really like that you posted us first that time, I felt really seen and I felt so happy that you finally posted us" },
+        { img: "IMG_8813.jpg", text: "let's not forget it was a word seventh month anniversary" }
+      ],
+      "July 5": [
+        { img: "IMG_8053.JPG", text: "there's really no word kind of describe this day, those picture are first ever Photobooth" },
+        { img: "IMG_8004.JPG", text: "I love this picture. Look how close we are." },
+        { img: "IMG_8815.jpg", text: "first elevator picture ha ha ha ha ha ha ha ha so sweet" },
+        { img: "IMG_8814.jpg", text: "look how cute your cheek are I really wanna bite them and kiss them" }
+      ],
+      "July 6": [
+        { img: "c378847d-781a-435c-bae8-7cc156b7735a.JPG", text: "us and our brothers amazing very amazing I don't know what to write" }
+      ],
+      "July 8": [
+        { img: "IMG_8104.JPG", text: "it's a very random picture, TBH" }
+      ],
+      "July 9": [
+        { img: "IMG_8147.JPG", text: "when we decided to run away to Italy" }
+      ],
+      "July 10": [
+        { img: "IMG_8818.jpg", text: "I can't believe how many person told me that we look alike after I posted this" }
+      ],
+      "July 13": [
+        { img: "IMG_8207.JPG", text: "me preparing you for what you will see the next day, ha ha ha ha, that was stupid of me" },
+        { img: "IMG_8210.JPG", text: "look how sleepy I look but look how cute you look as well" }
+      ],
+      "July 15": [
+        { img: "IMG_8300.JPG", text: "I really love to stay. We spent it all together.." },
+        { img: "IMG_8298.JPG", text: "we were half asleep that's so funny" },
+        { img: "IMG_8325.JPG", text: "look how cute I am sleeping on your shoulder" }
+      ],
+      "July 20": [
+        { img: "IMG_8397.JPG", text: "OMIGAA dayyy it was so boriiinggg like soooooo boringgggg" },
+        { img: "IMG_8402.JPG", text: "but cant forget how gentley you braid my hair" }
+      ],
+      "July 21": [
+        { img: "IMG_8427.JPG", text: "a normal morning of an absolute stupid day" }
+      ],
+      "July 23": [
+        { img: "IMG_8481.JPG", text: "I actually genuinely kinda had fun in this stupid trip" },
+        { img: "IMG_8484.JPG", text: "us in Paris, not Italy this time" }
+      ],
+      "July 24": [
+        { img: "IMG_8494.JPG", text: "us the last day of the camp, we genuinely look like" },
+        { img: "IMG_8817.jpg", text: "I love this picture because you posted it" }
+      ],
+      "Aug 2": [
+        { img: "IMG_8756.JPG", text: "superland all over again XOXO" },
+        { img: "IMG_8763.JPG", text: "she is so right you are the best couple in the whole world" },
+        { img: "4841874a-7236-4341-82b5-d061b26b5931.JPG", text: "THE WAY WE ARE LOOKING AT EACH OTHERR AGHHHHHHHHHHH" },
+        { img: "IMG_8758.JPG", text: "I'm leaning on you, oh my God you can't say it's not love I genuinely love you so fucking much" }
+      ],
+      "Aug 4": [
+        { img: "IMG_8777.JPG", text: "our upgraded date and our eight months anniversary, after eight months of going on the same date to the same place, we finally got the opportunity to go on a sushi date, I really liked it by the way and I love you so so so so so much" }
+      ]
+    };
+
+    const bookContainer = document.getElementById("book");
+
+   
+    Object.keys(pagesData).forEach(dateKey => {
+      const pageDiv = document.createElement("div");
+      pageDiv.className = "page";
+
+      let entriesHtml = "";
+      pagesData[dateKey].forEach(item => {
+        let imgTag = "";
+        if (item.img && item.img.trim() !== "") {
+          imgTag = `
+            <div class="image-frame">
+              <img src="${item.img}" alt="Memory photo" onerror="this.parentElement.style.display='none'">
+            </div>
+          `;
+        }
+        entriesHtml += `
+          <div class="diary-entry">
+            ${imgTag}
+            <p>${item.text}</p>
+          </div>
+        `;
+      });
+
+      pageDiv.innerHTML = `
+        <div class="diary-header">
+          <div class="dear-diary">Dear Diary,</div>
+          <div class="header-date">${dateKey}</div>
+        </div>
+        ${entriesHtml}
+      `;
+      bookContainer.appendChild(pageDiv);
+    });
+
+    
+    const backCover = document.createElement("div");
+    backCover.className = "page --cover";
+    backCover.setAttribute("data-density", "hard");
+    backCover.innerHTML = `<div class="cover-overlay"><h1>The End ❤️</h1></div>`;
+    bookContainer.appendChild(backCover);
+
+    
+    document.addEventListener("DOMContentLoaded", function() {
+      const pageFlip = new St.PageFlip(document.getElementById("book"), {
+        width: 600,
+        height: 800,
+        size: "fixed",
+        minWidth: 400,
+        maxWidth: 700,
+        minHeight: 500,
+        maxHeight: 900,
+        maxShadowOpacity: 0.5,
+        showCover: true,
+        mobileScrollSupport: false
+      });
+
+      pageFlip.loadFromHTML(document.querySelectorAll(".page"));
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        pageFlip.flipPrev();
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        pageFlip.flipNext();
+      });
+    });
+  </script>
+</body>
+</html>
